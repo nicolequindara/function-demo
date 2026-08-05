@@ -1,0 +1,13 @@
+from fastapi import FastAPI
+
+app = FastAPI(title="function-demo")
+
+
+@app.get("/")
+def read_root():
+    return {"message": "Hello, world!"}
+
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
